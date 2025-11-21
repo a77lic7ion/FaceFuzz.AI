@@ -1,0 +1,7 @@
+{
+  "name": "BeardGenie - AI Grooming",
+  "description": "Superimpose facial hair styles on your selfies using Gemini Nano and Pro models. Analyze your face shape and generate high-quality style concepts.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
