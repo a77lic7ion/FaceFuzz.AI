@@ -19,11 +19,13 @@ const getAI = () => {
 /**
  * Edits an image using Gemini 2.5 Flash Image (Nano Banana)
  * Can accept a reference image to copy style from.
+ * Can accept a mask image to limit the edit area.
  */
 export const editImageWithBeard = async (
   imageDataUrl: string, 
   prompt: string, 
-  referenceImageUrl?: string
+  referenceImageUrl?: string,
+  maskDataUrl?: string
 ): Promise<string> => {
   const ai = getAI();
   const base64Data = cleanBase64(imageDataUrl);
@@ -38,8 +40,9 @@ export const editImageWithBeard = async (
     }
   ];
 
+  let instruction = prompt;
+
   // If a reference image is provided, add it and update prompt
-  let finalPrompt = prompt;
   if (referenceImageUrl) {
     const refBase64 = cleanBase64(referenceImageUrl);
     const refMime = getMimeType(referenceImageUrl);
@@ -49,11 +52,24 @@ export const editImageWithBeard = async (
         mimeType: refMime
       }
     });
-    finalPrompt = `Look at the facial hair style in the second image provided. Apply that exact facial hair style to the person in the first image. ${prompt}`;
+    instruction = `Look at the facial hair style in the second image provided. Apply that exact facial hair style to the person in the first image. ${instruction}`;
+  }
+
+  // If a mask image is provided, add it and update prompt
+  if (maskDataUrl) {
+    const maskBase64 = cleanBase64(maskDataUrl);
+    const maskMime = getMimeType(maskDataUrl);
+    parts.push({
+        inlineData: {
+            data: maskBase64,
+            mimeType: maskMime
+        }
+    });
+    instruction += " A mask image has been provided (white pixels = edit area, black pixels = keep original). Strictly limit your changes to the areas highlighted by the white pixels in the mask.";
   }
 
   parts.push({
-    text: `${finalPrompt} Keep the face realistic and lighting consistent with the original photo. Output only the modified image.`,
+    text: `${instruction} Keep the face realistic and lighting consistent with the original photo. Output only the modified image.`,
   });
 
   try {

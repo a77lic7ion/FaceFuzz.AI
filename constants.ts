@@ -23,6 +23,7 @@ export const DENSITIES: BeardDensity[] = [
 ];
 
 export const BEARD_PRESETS: Preset[] = [
+  { id: 'clean_shaven', label: 'Clean Shaven', prompt: 'Remove all facial hair in the area. Make the skin smooth and clean shaven.', icon: 'clean' },
   // Classics
   { id: 'stubble', label: 'Stubble', prompt: 'Add heavy 5 o\'clock shadow stubble.', icon: 'stubble' },
   { id: 'full', label: 'Full Beard', prompt: 'Add a well-groomed full beard.', icon: 'full' },

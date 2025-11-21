@@ -2,12 +2,13 @@
 import React from 'react';
 import { Loader2 } from 'lucide-react';
 
-export const Button: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost', isLoading?: boolean }> = ({ 
+export const Button: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' | 'icon', isLoading?: boolean, active?: boolean }> = ({ 
   children, 
   className = "", 
   variant = 'primary', 
   isLoading = false,
   disabled,
+  active = false,
   ...props 
 }) => {
   const baseStyles = "px-4 py-3 rounded-xl font-semibold transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-sm";
@@ -16,12 +17,13 @@ export const Button: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { 
   const variants = {
     primary: "bg-[#608055] hover:bg-[#4a6741] text-[#e2e8db] shadow-[#608055]/20", // Sage Green
     secondary: "bg-[#222622] hover:bg-[#2c332c] text-[#e2e8db] border border-[#3a453a]", // Dark Charcoal
-    ghost: "bg-transparent hover:bg-[#2c332c] text-[#8da38a] hover:text-[#e2e8db]" // Muted Text
+    ghost: "bg-transparent hover:bg-[#2c332c] text-[#8da38a] hover:text-[#e2e8db]", // Muted Text
+    icon: `p-2 aspect-square ${active ? 'bg-[#608055] text-white shadow-inner' : 'bg-[#222622] text-[#8da38a] hover:bg-[#2c332c] border border-[#3a453a]'}`
   };
 
   return (
     <button 
-      className={`${baseStyles} ${variants[variant]} ${className}`} 
+      className={`${variant === 'icon' ? '' : baseStyles} ${variants[variant]} ${className}`} 
       disabled={disabled || isLoading}
       {...props}
     >
@@ -30,6 +32,20 @@ export const Button: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { 
     </button>
   );
 };
+
+export const Slider: React.FC<{ value: number; min: number; max: number; onChange: (val: number) => void; label?: string }> = ({ value, min, max, onChange, label }) => (
+  <div className="flex flex-col gap-1 w-full">
+    {label && <span className="text-[10px] uppercase tracking-wider font-bold text-[#8da38a]">{label}</span>}
+    <input
+      type="range"
+      min={min}
+      max={max}
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+      className="w-full h-2 bg-[#222622] rounded-lg appearance-none cursor-pointer accent-[#608055] border border-[#3a453a]"
+    />
+  </div>
+);
 
 export const Card: React.FC<{ children: React.ReactNode, className?: string }> = ({ children, className = "" }) => (
   <div className={`bg-[#1a1d1a]/90 backdrop-blur-md border border-[#3a453a] rounded-2xl p-4 shadow-md ${className}`}>
@@ -42,7 +58,7 @@ export const TabButton: React.FC<{ active: boolean; onClick: () => void; icon: R
     onClick={onClick}
     className={`flex-1 flex flex-col items-center gap-1 p-3 rounded-xl transition-colors ${
       active 
-        ? 'bg-[#608055] text-[#e2e8db] shadow-md' // Solid active state
+        ? 'bg-[#608055] text-[#e2e8db] shadow-md shadow-black/20' // Solid active state
         : 'text-[#8da38a] hover:bg-[#2c332c] hover:text-[#e2e8db]' // Muted inactive state
     }`}
   >
@@ -118,6 +134,13 @@ export const BeardStyleIcon: React.FC<{ type: string, className?: string }> = ({
     'patch': (
       <svg viewBox="0 0 100 100" fill="currentColor" className={className}>
         <path d="M45,70 L55,70 L52,78 L48,78 Z" />
+      </svg>
+    ),
+    'clean': (
+      <svg viewBox="0 0 100 100" fill="currentColor" className={className}>
+         <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="2" fill="none" opacity="0.5" />
+         <line x1="30" y1="30" x2="70" y2="70" stroke="currentColor" strokeWidth="2" />
+         <line x1="70" y1="30" x2="30" y2="70" stroke="currentColor" strokeWidth="2" />
       </svg>
     )
   };
